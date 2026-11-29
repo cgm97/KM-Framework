@@ -1,0 +1,24 @@
+{
+  "name": "km-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cgm97/KM-Framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cgm97/KM-Framework/issues"
+  },
+  "homepage": "https://github.com/cgm97/KM-Framework#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
