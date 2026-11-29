@@ -2,10 +2,10 @@
   "name": "km-framework",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "start": "cross-env NODE_ENV=dev node server.js",
+    "dev": "cross-env NODE_ENV=local nodemon server.js"
   },
   "repository": {
     "type": "git",
@@ -19,6 +19,19 @@
   },
   "homepage": "https://github.com/cgm97/KM-Framework#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "module-alias": "^2.3.5",
+    "winston": "^3.19.0"
+  },
+  "_moduleAliases": {
+    "@": "src",
+    "@config": "src/config",
+    "@middlewares": "src/middlewares",
+    "@routes": "src/routes",
+    "@api": "src/modules/api"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
   }
 }
