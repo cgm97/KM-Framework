@@ -2,6 +2,7 @@
 
 Express 5 기반의 **모듈형(Domain-Driven) 아키텍처**와 실무 표준 기능(로깅 필터, 공통 응답 래퍼, 전역 예외 처리, 절대 경로 별칭, 환경별 설정 분리)이 통합된 백엔드 프레임워크입니다.
 
+목표: 하나의 Node.js 프레임워크 구성
 ---
 
 ## 📦 1. 설치 및 초기 세팅
@@ -114,12 +115,11 @@ module.exports = {
 ### ④ 표준 API 응답 포맷 (`response.middleware.js`)
 모든 컨트롤러에서 별도 `require` 없이 `res.success()`와 `res.fail()`을 호출하여 일관된 JSON 레이아웃으로 응답합니다.
 
+**응답 JSON 포맷 예시:**
 ```javascript
 // 성공 응답
 res.success(output, '로그인에 성공했습니다.');
 ```
-
-**응답 JSON 포맷 예시:**
 ```json
 {
   "success": true,
