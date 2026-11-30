@@ -67,11 +67,11 @@ const customFormat = winston.format.printf((rawInfo) => {
   // 데이터가 있을 때만 2칸 들여쓰기로 포맷팅, 없으면 빈 문자열
   const dataStr = cleanData ? `\n${JSON.stringify(cleanData, null, 2)}` : '';
 
-  return `[${timestamp}] ${level.toUpperCase()} ${reqInfo}${String(message)}${dataStr}`;
+  return `[${timestamp}] [${level.toUpperCase()}] ${reqInfo}${String(message)}${dataStr}`;
 });
 
 const logger = winston.createLogger({
-  level: 'info',
+  level: process.env.LOG_LEVEL, // default log level 설정
   format: winston.format.combine(
     winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
     winston.format.splat(),
