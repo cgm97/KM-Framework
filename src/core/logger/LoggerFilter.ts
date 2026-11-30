@@ -1,6 +1,7 @@
-const logger = require('@middlewares/logger');  // logger.js 임포트
+import { Request, Response, NextFunction } from 'express';
+import logger from './Logger';
 
-const loggerFilter = (req, res, next) => {
+const loggerFilter = (req: Request, res: Response, next: NextFunction): void => {
   const startTime = Date.now();
 
   // 1. 들어오는 요청(Request) 데이터 로깅
@@ -16,9 +17,9 @@ const loggerFilter = (req, res, next) => {
 
   // 2. 나가는 응답(Response) 데이터 로깅
   const originalJson = res.json;
-  let responseData = null;
+  let responseData: unknown = null;
 
-  res.json = function (body) {
+  res.json = function (this: Response, body?: any): Response {
     responseData = body;
     return originalJson.call(this, body);
   };
@@ -27,16 +28,21 @@ const loggerFilter = (req, res, next) => {
   res.on('finish', () => {
     const duration = Date.now() - startTime;
     const status = res.statusCode;
-    const logLevel = status >= 400 ? 'error' : 'info';
 
-    logger.info(logLevel, `◀ [RESPONSE] Status: ${status} (${duration}ms)`, {
+    const logPayload = {
       method: req.method,
       url: req.originalUrl,
       data: responseData,
-    });
+    };
+
+    if (status >= 400) {
+      logger.error(`◀ [RESPONSE] Status: ${status} (${duration}ms)`, logPayload);
+    } else {
+      logger.info(`◀ [RESPONSE] Status: ${status} (${duration}ms)`, logPayload);
+    }
   });
 
   next(); // 다음 필터/라우터로 전달
 };
 
-module.exports = loggerFilter;
+export default loggerFilter;
