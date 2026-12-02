@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 const env = process.env.NODE_ENV || 'dev';
 
 // 현재 파일(src/config/index.ts)과 같은 폴더에 있는 .env.{환경} 파일 로드
-const envFilePath = path.resolve(__dirname, `.env.${env}`);
+const envFilePath = path.resolve(process.cwd(), `.env.${env}`);
 const result = dotenv.config({ path: envFilePath });
 
 if (result.error) {
