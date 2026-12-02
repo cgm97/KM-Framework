@@ -3,20 +3,18 @@ import express, { Request, Response, NextFunction } from 'express';
 
 import config from '@config';
 import { AppError } from '@errors/AppError';
-import loggerInstance from '@logger/Logger';
+import logger from '@logger/Logger';
 import loggerFilter from '@logger/LoggerFilter';
+import requestHandler from '@middlewares/Request.middleware';
 import responseHandler from '@middlewares/Response.middleware';
 import errorHandler from '@middlewares/ErrorHandler.middleware';
 import indexRoutes from '@routes/index.routes';
-
-// 전역 객체(Global) 초기화
-global.AppError = AppError;
-global.logger = loggerInstance;
 
 const app = express();
 const port = config.port;
 
 // 1. 기본 파서 및 보안 미들웨어
+app.use(requestHandler);
 app.use(express.json());
 // app.use(cors());
 
@@ -26,7 +24,7 @@ app.use(responseHandler);
 
 // 3. 헬스 체크용 기본 라우트
 app.get('/', (req: Request, res: Response) => {
-  logger.info('Health check endpoint accessed');
+  logger.debug('Health check endpoint accessed');
   res.success({ msg: 'Hello World!', env: config.env }, '서버 진입 성공');
 });
 
@@ -39,8 +37,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     new AppError(
       `요청하신 경로(${req.originalUrl})를 찾을 수 없습니다.`,
       404,
-      'NOT_FOUND',
-      true
+      'NOT_FOUND'
     )
   );
 });

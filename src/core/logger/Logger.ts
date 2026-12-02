@@ -1,7 +1,7 @@
 import winston from 'winston';
 import path from 'path';
 import fs from 'fs';
-
+import { requestContext } from '@context/requestContext';
 // Winston 로그 info 객체의 커스텀 속성 타입 정의
 interface CustomLogInfo extends winston.Logform.TransformableInfo {
   timestamp?: string;
@@ -29,7 +29,7 @@ const getDateString = (): string => {
 // 커스텀 로그 포맷 정의
 const customFormat = winston.format.printf((rawInfo) => {
   const info = rawInfo as CustomLogInfo;
-  const { timestamp, level, method, url, message } = info;
+  const { timestamp, level, method, url, message, traceId } = info;
 
   // Winston 내부 splat 심볼까지 안전하게 데이터 추출
   const splat = info[Symbol.for('splat')] as Array<{ data?: unknown }> | undefined;
@@ -67,7 +67,12 @@ const customFormat = winston.format.printf((rawInfo) => {
   // 데이터가 있을 때만 2칸 들여쓰기로 포맷팅, 없으면 빈 문자열
   const dataStr = cleanData ? `\n${JSON.stringify(cleanData, null, 2)}` : '';
 
-  return `[${timestamp}] [${level.toUpperCase()}] ${reqInfo}${String(message)}${dataStr}`;
+  return `[${timestamp}] ${traceId} [${level.toUpperCase()}] ${reqInfo}${String(message)}${dataStr}`;
+});
+
+const addTraceId = winston.format((info) => {
+  info.traceId = requestContext.getTraceId() ?? '-';
+  return info;
 });
 
 const logger = winston.createLogger({
@@ -75,6 +80,7 @@ const logger = winston.createLogger({
   format: winston.format.combine(
     winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
     winston.format.splat(),
+    addTraceId(),
     customFormat
   ),
   transports: [

@@ -1,6 +1,4 @@
 import 'express';
-import { AppError as AppErrorClass } from '@errors/AppError';
-import loggerInstance from '@logger/Logger';
 
 declare global {
   namespace Express {
@@ -20,7 +18,4 @@ declare global {
       ) => Response;
     }
   }
-
-  var AppError: typeof AppErrorClass; // Custom Error
-  var logger: typeof loggerInstance; // logger
 }

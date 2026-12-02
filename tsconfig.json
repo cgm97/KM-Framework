@@ -10,6 +10,7 @@
       "@config": ["./src/config/index.ts"],
       "@config/*": ["./src/config/*"],
       "@middlewares/*": ["./src/core/middlewares/*"],
+      "@context/*": ["./src/core/context/*"],
       "@routes/*": ["./src/routes/*"],
       "@errors/*": ["./src/core/errors/*"],
       "@logger/*": ["./src/core/logger/*"],
@@ -23,6 +24,6 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "config"],
   "exclude": ["node_modules", "dist"]
 }
