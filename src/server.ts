@@ -25,7 +25,7 @@ app.use(responseHandler);
 // 3. 헬스 체크용 기본 라우트
 app.get('/', (req: Request, res: Response) => {
   logger.debug('Health check endpoint accessed');
-  res.success({ msg: 'Hello World!', env: config.env }, '서버 진입 성공');
+  res.success({ msg: 'Hello World!', env: config.env });
 });
 
 // 4. 비즈니스 도메인 라우터 연결

@@ -7,7 +7,7 @@ export default function requestId(req: Request, res: Response, next: NextFunctio
   const requestId = req.header('x-request-id') ?? "";
   const traceId = randomUUID();
   res.setHeader('x-request-id', requestId);
-
+  res.setHeader('x-trace-id', traceId);
   requestContext.run({ 
         requestId: requestId,
         traceId: traceId

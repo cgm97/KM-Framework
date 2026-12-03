@@ -65,45 +65,45 @@ src/
 ### ⑤ 표준 Error 포맷 & 전역 예외 처리 (`AppError.ts` & `errorHandler.middleware.ts`)
 Express 5 네이티브 비동기 에러 처리를 통해 서비스단에서 `throw new AppError(...)`만 던지면 `try-catch`나 `next(err)` 없이도 `errorHandler`가 자동으로 포착하여 로그 기록 및 `res.fail` 응답을 처리합니다.
 
-**응답 JSON 포맷 예시:**
+**표준 응답 JSON 포맷 예시:**
 ```typescript
 // 성공 응답
-res.success(output, '로그인에 성공했습니다.');
-```
-```json
+res.success({ msg: 'Hello World!', env: config.env });
 {
-  "success": true,
-  "code": "SUCCESS",
-  "message": "로그인에 성공했습니다.",
-  "data": { "id": 1, "name": "홍길동" },
-  "timestamp": "2026-11-29T13:37:00.000Z"
+    "success": true,
+    "message": "정상적으로 처리되었습니다.",
+    "data": {
+        "msg": "Hello World!",
+        "env": "local"
+    },
+    "timestamp": "2026-12-03T13:10:23.719Z",
+    "traceId": "14e5dbc9-af97-43be-bd60-7ce18762957c"
 }
 ```
 ```typescript
 // 실패 응답
 res.fail('요청하신 경로(/api/login1)를 찾을 수 없습니다.', 404, 'NOT_FOUND');
-```
-```json
 {
-  "success": false,
-  "code": "NOT_FOUND",
-  "message": "요청하신 경로(/api/login1)를 찾을 수 없습니다.",
-  "data": null,
-  "timestamp": "2026-11-29T13:44:44.189Z"
+    "success": false,
+    "code": "NOT_FOUND",
+    "message": "요청하신 경로(/api/login1)를 찾을 수 없습니다.",
+    "data": null,
+    "timestamp": "2026-11-29T13:44:44.189Z",
+    "traceId": "2905c6eb-a7cc-4ae9-b9ba-87635855c51c"
 }
 ```
 ### ⑥ 서버 진입점 및 미들웨어 파이프라인 (`src/server.ts`)
 모든 HTTP 요청은 아래 6단계 파이프라인을 순서대로 거쳐 일관된 로깅, 응답 포맷, 예외 처리를 보장합니다.
 
-1. **전역 객체 초기화**: 서버 기동 시 `global.AppError`와 `global.logger`를 메모리에 등록하여 하위 모듈에서 `import` 없이 호출 가능
-2. **요청 파싱 (`express.json`)**: JSON 요청 본문(Body) 파싱
-3. **로깅 & 응답 래퍼 (`loggerFilter`, `responseHandler`)**: 요청/응답 로깅 및 `res.success()`, `res.fail()` 메서드 주입
-4. **비즈니스 라우터 (`indexRoutes`)**: `/api` 하위 도메인별 라우터 연결
-5. **404 Not Found 핸들러**: 정의되지 않은 경로 요청 시 `AppError(404)` 생성 후 에러 핸들러로 전달
-6. **전역 예외 핸들러 (`errorHandler`)**: 모든 동기/비동기 에러를 포착해 로그 기록 후 표준 실패 JSON 반환
+1. **요청 파싱 (`express.json`)**: JSON 요청 본문(Body) 파싱
+2. **로깅 & 응답 래퍼 (`loggerFilter`, `responseHandler`)**: 요청/응답 로깅 및 `res.success()`, `res.fail()` 메서드 주입
+3. **비즈니스 라우터 (`indexRoutes`)**: `/api` 하위 도메인별 라우터 연결
+4. **404 Not Found 핸들러**: 정의되지 않은 경로 요청 시 `AppError(404)` 생성 후 에러 핸들러로 전달
+5. **전역 예외 핸들러 (`errorHandler`)**: 모든 동기/비동기 에러를 포착해 로그 기록 후 표준 실패 JSON 반환
 
 ```typescript
 // src/server.ts 핵심 파이프라인 요약
+app.use(requestHandler); // requestContext -> RequestContextHolder(Spring)
 app.use(express.json());
 app.use(loggerFilter);
 app.use(responseHandler);
@@ -115,7 +115,6 @@ app.use((req, res, next) => {
 });
 app.use(errorHandler);
 ```
-
 
 ---
 

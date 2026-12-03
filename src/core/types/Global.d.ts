@@ -6,8 +6,7 @@ declare global {
       success: <T = any>(
         data?: T | null,
         message?: string,
-        statusCode?: number,
-        code?: string
+        statusCode?: number
       ) => Response;
 
       fail: <T = any>(
