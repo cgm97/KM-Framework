@@ -6,10 +6,15 @@ import type {
   BodyDto as _BodyDto,
   QueryDto as _QueryDto,
   ParamsDto as _ParamsDto,
-} from '@utils/Request';
+} from '@utils/AutoRequest';
 
 declare global {
   namespace Express {
+
+    interface Request {
+      validated: any;
+    }
+
     interface Response {
       /**
        * 표준 성공 응답을 반환합니다.
