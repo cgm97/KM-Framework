@@ -3,6 +3,10 @@
 Express 5 기반의 **모듈형(Domain-Driven) 아키텍처**와 실무 표준 기능(로깅 필터, 공통 응답 래퍼, 전역 예외 처리, 절대 경로 별칭, 환경별 설정 분리)이 통합된 TypeScript 백엔드 프레임워크입니다.
 
 > **목표**: 웹과 모바일 앱을 동시에 지원하는 견고한 단일 Node.js (TypeScript) 백엔드 프레임워크 구성
+
+## 📚 Documentation
+[![Notion Docs](https://shields.io)](https://pentagonal-motion-f1a.notion.site/KM-Framework-42b33458b2ca802bb992d5fbe753c234?pvs=73)
+
 ---
 
 ## 📦 1. 설치 및 초기 세팅
@@ -21,6 +25,8 @@ npm install -D typescript @types/node @types/express @types/cors tsx cross-env t
 # 4. TypeScript 설정 파일 생성 (생략 가능)
 npx tsc --init
 npm i zod
+
+
 ```
 *(참고: TypeScript 전환 후에는 `module-alias` 대신 `tsconfig.json`의 `paths`와 `tsx`, `tsc-alias`를 사용합니다.)*
 
