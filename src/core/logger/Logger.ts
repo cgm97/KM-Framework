@@ -1,7 +1,7 @@
 import winston from 'winston';
 import path from 'path';
 import fs from 'fs';
-import { requestContext } from '@context/requestContext';
+import { requestContext } from '@context/RequestContext';
 // Winston 로그 info 객체의 커스텀 속성 타입 정의
 interface CustomLogInfo extends winston.Logform.TransformableInfo {
   timestamp?: string;

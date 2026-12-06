@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { requestContext } from '@context/requestContext';
+import { requestContext } from '@context/RequestContext';
 
 const responseHandler = (req: Request, res: Response, next: NextFunction): void => {
   res.success = <T = any>(
@@ -31,7 +31,6 @@ const responseHandler = (req: Request, res: Response, next: NextFunction): void 
       traceId: requestContext.getTraceId()
     });
   };
-
   next();
 };
 

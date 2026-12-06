@@ -20,6 +20,7 @@ npm install -D typescript @types/node @types/express @types/cors tsx cross-env t
 
 # 4. TypeScript 설정 파일 생성 (생략 가능)
 npx tsc --init
+npm i zod
 ```
 *(참고: TypeScript 전환 후에는 `module-alias` 대신 `tsconfig.json`의 `paths`와 `tsx`, `tsc-alias`를 사용합니다.)*
 
