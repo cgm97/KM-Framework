@@ -17,7 +17,7 @@ Express 5 기반의 **모듈형(Domain-Driven) 아키텍처**와 실무 표준 �
 > **목표**: 웹과 모바일 앱을 동시에 지원하는 견고한 단일 Node.js (TypeScript) 백엔드 프레임워크 구성
 
 ## 📚 Documentation
-[![Notion Docs](https://shields.io)](https://pentagonal-motion-f1a.notion.site/KM-Framework-42b33458b2ca802bb992d5fbe753c234?pvs=73)
+[![Notion Docs]](https://pentagonal-motion-f1a.notion.site/KM-Framework-42b33458b2ca802bb992d5fbe753c234?pvs=73)
 
 ---
 
