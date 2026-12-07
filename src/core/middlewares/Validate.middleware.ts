@@ -1,6 +1,6 @@
 import { AppError } from "@errors/AppError";
 import { Request, Response, NextFunction } from "express";
-import { ZodType } from "zod";
+import { ZodType, z } from "zod";
 
 type Schemas = {
   body?: ZodType;
@@ -10,16 +10,15 @@ type Schemas = {
 
 /**
  * Request값과 스키마 검증
- * route에서 검증
- * @param schemas : 정의된 스키마
- * 
- * @example 
- * router.post('/login', validate(LoginUserSchema), apiController.login);
+ * 검증 결과는 req.validated.body / query / params 로 분리되어 저장됨
+ *
+ * @example
+ * router.post('/login', validate({ body: LoginUserSchema }), apiController.login);
  */
 export const validate = (schemas: Schemas) => {
   return (req: Request, res: Response, next: NextFunction) => {
     const targets: Array<keyof Schemas> = ["params", "query", "body"];
-    const validatedData: Record<string, unknown> = {}; // 1. 통합 객체 생성
+    const validatedData: Partial<Record<keyof Schemas, unknown>> = {};
 
     for (const key of targets) {
       const schema = schemas[key];
@@ -29,25 +28,24 @@ export const validate = (schemas: Schemas) => {
 
       if (!result.success) {
         const errorMessage = result.error.issues
-          .map((issue) => `${issue.message}`)
+          .map((issue) => issue.message)
           .join(", ");
-        return next(new AppError(errorMessage, 400, `INVALID_REQUEST_${key.toUpperCase()}`));
+        return next(
+          new AppError(errorMessage, 400, `INVALID_REQUEST_${key.toUpperCase()}`)
+        );
       }
 
-      // 기본값(.default)이나 타입 변환(.coerce, .transform)이 적용된 값으로 교체
+      // 검증 결과를 key별로 분리 저장
+      validatedData[key] = result.data;
+
+      // 기존처럼 req 원본도 변환된 값으로 교체하고 싶다면 유지
       if (key === "query" && req.query && typeof result.data === "object") {
         Object.assign(req.query, result.data);
       } else {
-        req[key] = result.data;
-      }
-
-      // 2. 검증 완료된 데이터 병합
-      if (result.data && typeof result.data === "object") {
-        Object.assign(validatedData, result.data);
+        req[key] = result.data as any;
       }
     }
 
-    // 3. req.validated에 최종 할당
     req.validated = validatedData;
     next();
   };

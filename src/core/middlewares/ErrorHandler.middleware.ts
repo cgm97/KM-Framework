@@ -19,15 +19,9 @@ const errorHandler = (
 
   const statusCode = err.statusCode || 500;
   const errorCode = err.code || 'INTERNAL_SERVER_ERROR';
-  const message = err.isOperational ? err.message : '서버 내부 오류가 발생했습니다.';
+  const message = err.isOperational ? err.message : '예상치 못한 오류가 발생되었습니다.';
 
   // 1. 에러 로그 기록 (스택 트레이스 포함)
-  // logger.error(`[EXCEPTION] ${err.message}`, {
-  //   method: req.method,
-  //   url: req.originalUrl,
-  //   data: err.stack,
-  // });
-
   const cleanStack = err.stack
       ?.split('\n')
       .filter((line) => !line.includes('node_modules'))
