@@ -22,18 +22,9 @@ Express 5 기반의 **모듈형(Domain-Driven) 아키텍처**와 실무 표준 �
 ---
 
 ## 📦 설치 및 초기 세팅
-
-> Docker 추가 예정
 ```bash
-# 1. 프로젝트 초기화
-npm init -y
+# 1. 프로젝트 Clone
+git clone https://github.com/cgm97/KM-Framework.git
 
 # 2. 핵심 런타임 의존성 설치 (필수)
-npm install express@5 winston dotenv cors
-
-# 3. TypeScript 및 개발용 의존성 설치 (필수)
-npm install -D typescript @types/node @types/express @types/cors tsx cross-env tsc-alias
-
-# 4. TypeScript 설정 파일 생성 (생략 가능)
-npx tsc --init
-npm i zod
+npm install
