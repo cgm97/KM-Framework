@@ -12,6 +12,7 @@ if (result.error) {
   console.warn(`[Config Warning] 환경변수 파일을 찾을 수 없습니다: ${envFilePath}`);
 }
 
+// TODO
 export interface AppConfig {
   env: string;
   isDev: boolean;

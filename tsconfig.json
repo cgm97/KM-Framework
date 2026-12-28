@@ -16,6 +16,7 @@
       "@logger/*": ["./src/core/logger/*"],
       "@types/*": ["./src/core/types/*"],
       "@utils/*": ["./src/core/utils/*"],
+      "@db/*": ["./src/core/db/*"],
       "@api/*": ["./src/modules/api/*"]
     },
 

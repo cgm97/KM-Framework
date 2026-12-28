@@ -12,7 +12,7 @@ export const login = async (req: AutoRequest<typeof LoginUserSchema>, res: Respo
     // 2. 비즈니스 로직은 서비스 전달(예시)
     const output = await apiService.login(req.validated.body, req.validated.query);
     
-    throw new Error();
+    // throw new Error();
 
     // 3. 표준 레이아웃으로 응답 반환
     res.success(output, '로그인에 성공했습니다.');

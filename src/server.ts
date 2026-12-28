@@ -8,6 +8,7 @@ import loggerFilter from '@logger/LoggerFilter';
 import requestHandler from '@middlewares/Request.middleware';
 import responseHandler from '@middlewares/Response.middleware';
 import errorHandler from '@middlewares/ErrorHandler.middleware';
+import { transactionHandler } from '@middlewares/Transaction.middleware';
 import indexRoutes from '@routes/index.routes';
 
 const app = express();
@@ -21,6 +22,9 @@ app.use(express.json());
 // 2. 공통 로깅 및 표준 응답 래퍼 미들웨어
 app.use(loggerFilter);
 app.use(responseHandler);
+
+// Transaction 미들웨어 1Req = 1Trans
+// app.use(transactionHandler);
 
 // 3. 헬스 체크용 기본 라우트
 app.get('/', (req: Request, res: Response) => {

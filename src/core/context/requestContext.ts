@@ -1,9 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import type { PoolConnection } from 'mysql2/promise';
 
-interface RequestContext {
+export interface RequestContext {
   requestId: string;
   traceId: string;
-  // 나중에 필요하면 userId 등을 추가
+  txConn?: PoolConnection;
 }
 
 const storage = new AsyncLocalStorage<RequestContext>();
@@ -13,4 +14,5 @@ export const requestContext = {
   get: () => storage.getStore(),
   getRequestId: () => storage.getStore()?.requestId,
   getTraceId: () => storage.getStore()?.traceId,
+  getTxConn: () => storage.getStore()?.txConn,
 };
