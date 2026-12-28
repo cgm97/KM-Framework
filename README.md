@@ -17,7 +17,8 @@ Express 5 기반의 **모듈형(Domain-Driven) 아키텍처**와 실무 표준 �
 > **목표**: 웹과 모바일 앱을 동시에 지원하는 견고한 단일 Node.js (TypeScript) 백엔드 프레임워크 구성
 
 ## 📚 Documentation
-[![Notion Docs]](https://pentagonal-motion-f1a.notion.site/KM-Framework-42b33458b2ca802bb992d5fbe753c234?pvs=73)
+> 아키텍처 설계, 폴더 구조, API 명세 및 사용 가이드는 Notion 문서에서 확인할 수 있습니다.
+[![Notion Docs](https://img.shields.io/badge/Notion-KM--Framework_Docs-000000?style=for-the-badge&logo=notion&logoColor=white)](https://pentagonal-motion-f1a.notion.site/KM-Framework-42b33458b2ca802bb992d5fbe753c234?pvs=73)
 
 ---
 
