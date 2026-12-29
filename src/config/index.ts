@@ -22,6 +22,8 @@ export interface AppConfig {
     host: string;
     user: string;
     pass: string;
+    port: number;
+    schema: string;
   };
   logLevel: string;
 }
@@ -35,6 +37,8 @@ const config: AppConfig = {
     host: process.env.DB_HOST ?? 'localhost',
     user: process.env.DB_USER ?? '',
     pass: process.env.DB_PASS ?? '',
+    port: parseInt(process.env.DB_PORT ?? '3306', 10),
+    schema: process.env.DB_SCHEMA ?? ''
   },
   logLevel: process.env.LOG_LEVEL || 'info',
 };

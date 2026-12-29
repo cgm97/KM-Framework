@@ -6,7 +6,8 @@
   "scripts": {
     "start": "cross-env NODE_ENV=dev node server.js",
     "dev": "cross-env NODE_ENV=local nodemon server.js",
-    "type": "cross-env NODE_ENV=local tsx watch src/server.ts"
+    "type": "cross-env NODE_ENV=local tsx watch src/server.ts",
+    "test": "cross-env NODE_ENV=local.test tsx watch src/server.ts"
   },
   "repository": {
     "type": "git",

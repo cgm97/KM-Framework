@@ -24,7 +24,7 @@ app.use(loggerFilter);
 app.use(responseHandler);
 
 // Transaction 미들웨어 1Req = 1Trans
-// app.use(transactionHandler);
+app.use(transactionHandler());
 
 // 3. 헬스 체크용 기본 라우트
 app.get('/', (req: Request, res: Response) => {
