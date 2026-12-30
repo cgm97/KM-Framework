@@ -13,6 +13,7 @@ declare global {
 
     interface Request {
       validated: any;
+      user: any;
     }
 
     interface Response {

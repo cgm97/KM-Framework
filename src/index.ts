@@ -34,13 +34,18 @@ export { default as loggerFilter } from './core/logger/LoggerFilter';
 export { logger, initLogger };
 export type { LoggerConfig };
 
-// 5. Framework Entrypoint
+// 5. JWT
+import { configureJwtCodec as initJwt, JwtCodecConfig} from './core/utils/JwtUtil'
+
+// 6. Framework Entrypoint
 export type FrameworkConfig = {
   db: DbConfig;
-  logger?: LoggerConfig;
+  logger: LoggerConfig;
+  jwt: JwtCodecConfig;
 };
 
 export function initFramework(config: FrameworkConfig): void {
   initDb(config.db);
   initLogger(config.logger);
+  initJwt(config.jwt);
 }

@@ -10,9 +10,32 @@ import responseHandler from '@middlewares/Response.middleware';
 import errorHandler from '@middlewares/ErrorHandler.middleware';
 import { transactionHandler } from '@middlewares/Transaction.middleware';
 import indexRoutes from '@routes/index.routes';
-
+import { initDb } from '@db/Client'
+import { configureJwtCodec } from '@utils/JwtUtil'
 const app = express();
 const port = config.port;
+
+initDb({
+  host: config.db.host,
+  port: config.db.port,
+  user: config.db.user,
+  password: config.db.pass,
+  database: config.db.schema,
+  waitForConnections: true,
+  connectionLimit: 10,
+  namedPlaceholders: true
+});
+
+configureJwtCodec({
+    secret: config.jwt_secret,
+    algorithm: "HS256",
+    issuer: "KM",
+    audience: "KM-api",
+    accessExpiresIn: "15m",   // 예: '15m', 900
+    refreshExpiresIn: '14d',  // 예: '14d', 1209600
+    clockToleranceSec: 10,
+    unauthorizedCode: 'UNAUTHORIZED'
+})
 
 // 1. 기본 파서 및 보안 미들웨어
 app.use(requestHandler);

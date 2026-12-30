@@ -26,6 +26,7 @@ export interface AppConfig {
     schema: string;
   };
   logLevel: string;
+  jwt_secret: string;
 }
 
 const config: AppConfig = {
@@ -41,6 +42,7 @@ const config: AppConfig = {
     schema: process.env.DB_SCHEMA ?? ''
   },
   logLevel: process.env.LOG_LEVEL || 'info',
+  jwt_secret: process.env.JWT_SECRET ?? ''
 };
 
 export default config;
