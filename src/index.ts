@@ -1,5 +1,6 @@
 // 전역 타입 확장 (Express Request 등)
 import './core/types/Global.d.ts';
+export { requestContext } from './core/context/RequestContext';
 
 // 1. Middlewares
 export { validate } from './core/middlewares/Validate.middleware';
