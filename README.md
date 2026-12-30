@@ -22,10 +22,6 @@ Express 5 기반의 **모듈형(Domain-Driven) 아키텍처**와 실무 표준 �
 
 ---
 
-## 📦 설치 및 초기 세팅
+## 📦 KM Framework install
 ```bash
-# 1. 프로젝트 Clone
-git clone https://github.com/cgm97/KM-Framework.git
-
-# 2. 핵심 런타임 의존성 설치 (필수)
-npm install
+npm install https://github.com/cgm97/KM-Framework/releases/download/v0.0.1/km-framework-0.0.1.tgz

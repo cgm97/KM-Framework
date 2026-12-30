@@ -26,3 +26,6 @@ yarn-error.log*
 package-lock.json
 #package.json
 logs
+
+dist
+.pack
