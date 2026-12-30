@@ -1,38 +1,57 @@
 import mysql, { Pool, PoolConnection, RowDataPacket, ResultSetHeader } from 'mysql2/promise';
 import { requestContext } from '@context/RequestContext';
-import config from '@config';
 import { AppError } from '@errors/AppError';
 import logger from '@logger/Logger';
 
-type DbParams = Record<string, unknown> | unknown[];
+export type DbParams = Record<string, unknown> | unknown[];
 
-export const pool: Pool = mysql.createPool({
-    host: config.db.host,
-    port: config.db.port,
-    user: config.db.user,
-    password: config.db.pass,
-    database: config.db.schema,
-    waitForConnections: true,
-    connectionLimit: 10,
-    namedPlaceholders: true,
-});
+export type DbConfig = {
+    host: string;
+    port: number;
+    user: string;
+    password: string;
+    database: string;
+    waitForConnections?: boolean;
+    connectionLimit?: number;
+    namedPlaceholders?: boolean;
+};
+
+let pool: Pool | null = null;
+
+export function initDb(config: DbConfig): Pool {
+    pool = mysql.createPool({
+        host: config.host,
+        port: config.port,
+        user: config.user,
+        password: config.password,
+        database: config.database,
+        waitForConnections: config.waitForConnections ?? true,
+        connectionLimit: config.connectionLimit ?? 10,
+        namedPlaceholders: config.namedPlaceholders ?? true,
+    });
+    return pool;
+}
+
+export function getPool(): Pool {
+    if (!pool) {
+        throw new Error('DB Pool이 초기화되지 않았습니다. initDb() 또는 initFramework()를 먼저 호출하세요.');
+    }
+    return pool;
+}
 
 // 현재 트랜잭션이 있으면 그 conn을 쓰고, 없으면 pool 사용
 export function getDbExecutor(): Pool | PoolConnection {
-    return requestContext.getTxConn() ?? pool;
+    return requestContext.getTxConn() ?? getPool();
 }
 
 /**
  * 단건 조회
- * @param sql 
- * @param params 
- * @returns T
  */
 export async function select<T extends Record<string, unknown>>(
     sql: string,
     params?: DbParams
 ): Promise<T | null> {
-    queryLog(sql, params)
+    queryLog(sql, params);
     const [rows] = await getDbExecutor().execute<(T & RowDataPacket)[]>(
         sql,
         params as never
@@ -50,15 +69,12 @@ export async function select<T extends Record<string, unknown>>(
 
 /**
  * 다건 조회
- * @param sql 
- * @param params 
- * @returns T
  */
 export async function list<T extends Record<string, unknown>>(
     sql: string,
     params?: DbParams
 ): Promise<T[]> {
-    queryLog(sql, params)
+    queryLog(sql, params);
     const [rows] = await getDbExecutor().execute<(T & RowDataPacket)[]>(
         sql,
         params as never
@@ -69,15 +85,15 @@ export async function list<T extends Record<string, unknown>>(
 
 export async function executeStmt(
     sql: string,
-    params?: Record<string, unknown> | unknown[]
+    params?: DbParams
 ): Promise<ResultSetHeader> {
-    queryLog(sql, params)
-    const [result] = await getDbExecutor().execute<ResultSetHeader>(sql, params as any);
+    queryLog(sql, params);
+    const [result] = await getDbExecutor().execute<ResultSetHeader>(sql, params as never);
     return result;
 }
 
 // 쿼리 로그 출력
-function queryLog(sql: string, param?: Record<string, unknown> | unknown[]): void {
+function queryLog(sql: string, param?: DbParams): void {
     if (!param) {
         logger.info(sql);
         return;

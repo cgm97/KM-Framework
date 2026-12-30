@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { PoolConnection } from 'mysql2/promise';
-import { pool } from '@db/Client';
+import { getPool } from '@db/Client';
 import { requestContext } from '@context/RequestContext';
 import { AppError } from '@errors/AppError'; // 실제 경로에 맞게 조정
 import logger from '@logger/Logger';
@@ -13,7 +13,7 @@ export function transactionHandler(options?: { allMethods?: boolean }) {
             return next();
         }
 
-        logger.debug(`[${req.method.toUpperCase()}] Transaction is start`);
+        logger.info(`[${req.method.toUpperCase()}] Transaction is start`);
         const baseCtx = requestContext.get();
         if (!baseCtx) {
             return next(new AppError('RequestContext가 초기화되지 않았습니다.', 500, 'CONTEXT_MISSING'));
@@ -21,7 +21,7 @@ export function transactionHandler(options?: { allMethods?: boolean }) {
 
         let conn: PoolConnection;
         try {
-            conn = await pool.getConnection();
+            conn = await getPool().getConnection();
         } catch (err) {
             return next(err);
         }
@@ -57,19 +57,19 @@ export function transactionHandler(options?: { allMethods?: boolean }) {
 
         res.on('finish', () => {
             const mode = res.locals.txShouldRollback || res.statusCode >= 400 ? 'rollback' : 'commit';
-            logger.debug(`Transaction is ${mode}`);
+            logger.info(`Transaction is ${mode}`);
             void finalize(mode);
         });
 
         res.on('close', () => {
             if (!res.writableFinished) {
-                logger.debug("Transaction is rollback");
+                logger.info("Transaction is rollback");
                 void finalize('rollback');
             }
         });
 
         res.on('error', () => {
-            logger.debug("Transaction is rollback");
+            logger.info("Transaction is rollback");
             void finalize('rollback');
         });
 

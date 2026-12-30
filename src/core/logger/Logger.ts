@@ -2,6 +2,15 @@ import winston from 'winston';
 import path from 'path';
 import fs from 'fs';
 import { requestContext } from '@context/RequestContext';
+
+export type LoggerConfig = {
+  level?: string;
+  logDir?: string;
+  filePrefix?: string;
+  maxsize?: number;
+  maxFiles?: number;
+};
+
 // Winston 로그 info 객체의 커스텀 속성 타입 정의
 interface CustomLogInfo extends winston.Logform.TransformableInfo {
   timestamp?: string;
@@ -9,12 +18,6 @@ interface CustomLogInfo extends winston.Logform.TransformableInfo {
   url?: string;
   data?: unknown;
   [key: symbol]: unknown;
-}
-
-// logs 폴더가 없으면 생성
-const logDirectory = path.join(process.cwd(), 'logs');
-if (!fs.existsSync(logDirectory)) {
-  fs.mkdirSync(logDirectory, { recursive: true });
 }
 
 // 현재 날짜를 "yyyyMMdd" 형식으로 가져오는 함수
@@ -75,22 +78,50 @@ const addTraceId = winston.format((info) => {
   return info;
 });
 
-const logger = winston.createLogger({
-  level: process.env.LOG_LEVEL, // default log level 설정
-  format: winston.format.combine(
-    winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-    winston.format.splat(),
-    addTraceId(),
-    customFormat
-  ),
-  transports: [
-    new winston.transports.Console(),
+const baseFormat = winston.format.combine(
+  winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
+  winston.format.splat(),
+  addTraceId(),
+  customFormat
+);
+
+const buildTransports = (config: LoggerConfig = {}): winston.transport[] => {
+  const level = config.level ?? process.env.LOG_LEVEL ?? 'info';
+  const logDirectory = config.logDir ?? path.join(process.cwd(), 'logs');
+  const filePrefix = config.filePrefix ?? 'app';
+
+  if (!fs.existsSync(logDirectory)) {
+    fs.mkdirSync(logDirectory, { recursive: true });
+  }
+
+  return [
+    new winston.transports.Console({ level }),
     new winston.transports.File({
-      filename: path.join(logDirectory, `app_${getDateString()}.log`),
-      maxsize: 100000000, // 100MB
-      maxFiles: 30,       // 최대 30일 보관
+      level,
+      filename: path.join(logDirectory, `${filePrefix}_${getDateString()}.log`),
+      maxsize: config.maxsize ?? 100000000, // 100MB
+      maxFiles: config.maxFiles ?? 30,       // 최대 30일 보관
     }),
-  ],
+  ];
+};
+
+// import 시점에는 최소 설정으로 생성 (기존 logger 참조 유지)
+const logger: winston.Logger = winston.createLogger({
+  level: process.env.LOG_LEVEL ?? 'info',
+  format: baseFormat,
+  transports: [new winston.transports.Console({ level: process.env.LOG_LEVEL ?? 'info' })],
 });
+
+export function initLogger(config: LoggerConfig = {}): winston.Logger {
+  const level = config.level ?? process.env.LOG_LEVEL ?? 'info';
+
+  logger.configure({
+    level,
+    format: baseFormat,
+    transports: buildTransports(config),
+  });
+
+  return logger;
+}
 
 export default logger;
