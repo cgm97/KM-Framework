@@ -7,8 +7,33 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "require": "./dist/index.js",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./auth": {
+      "types": "./dist/core/entries/auth.d.ts",
+      "import": "./dist/core/entries/auth.js",
+      "require": "./dist/core/entries/auth.cjs"
+    },
+    "./db": {
+      "types": "./dist/core/entries/db.d.ts",
+      "import": "./dist/core/entries/db.js",
+      "require": "./dist/core/entries/db.cjs"
+    },
+    "./middleware": {
+      "types": "./dist/core/entries/middleware.d.ts",
+      "import": "./dist/core/entries/middleware.js",
+      "require": "./dist/core/entries/middleware.cjs"
+    },
+    "./util": {
+      "types": "./dist/core/entries/util.d.ts",
+      "import": "./dist/core/entries/util.js",
+      "require": "./dist/core/entries/util.cjs"
+    },
+    "./validate": {
+      "types": "./dist/core/entries/validate.d.ts",
+      "import": "./dist/core/entries/validate.js",
+      "require": "./dist/core/entries/validate.cjs"
     }
   },
   "files": [

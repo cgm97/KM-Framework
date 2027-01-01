@@ -1,12 +1,5 @@
 import 'express';
 import type { ZodType } from 'zod';
-import type {
-  RequestSchema as _RequestSchema,
-  AutoRequest as _AutoRequest,
-  BodyDto as _BodyDto,
-  QueryDto as _QueryDto,
-  ParamsDto as _ParamsDto,
-} from '@utils/AutoRequest';
 
 declare global {
   namespace Express {
@@ -49,37 +42,6 @@ declare global {
       ) => Response;
     }
   }
-
-  // Request.ts에서 만든 타입들을 전역(global)에 바인딩
-  type RequestSchema = _RequestSchema;
-
-  /**
-   * Zod 스키마로부터 `params`, `body`, `query` 타입을 자동 추론하는 Express Request 타입
-   * @example
-   * req: AutoRequest<typeof schema>
-   */
-  type AutoRequest<T extends _RequestSchema> = _AutoRequest<T>;
-
-  /**
-   * Zod 스키마로부터 `body` DTO 타입을 추출해 줍니다.
-   * @example
-   * const login = async (dto: BodyDto<typeof LoginUserSchema>) => { ... }
-   */
-  type BodyDto<T extends { body: ZodType }> = _BodyDto<T>;
-
-  /**
-   * Zod 스키마로부터 `query` DTO 타입을 추출해 줍니다.
-   * @example
-   * const login = async (dto: QueryDto<typeof LoginUserSchema>) => { ... }
-   */
-  type QueryDto<T extends { query: ZodType }> = _QueryDto<T>;
-
-  /**
-   * Zod 스키마로부터 `params` DTO 타입을 추출해 줍니다.
-   * @example
-   * const login = async (dto: ParamsDto<typeof LoginUserSchema>) => { ... }
-   */
-  type ParamsDto<T extends { params: ZodType }> = _ParamsDto<T>;
 }
 
 export { };
