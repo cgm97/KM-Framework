@@ -8,6 +8,16 @@ export { default as errorHandler } from './core/middlewares/ErrorHandler.middlew
 export { default as responseHandler } from './core/middlewares/Response.middleware';
 export { transactionHandler } from './core/middlewares/Transaction.middleware';
 export { default as requestId } from './core/middlewares/Request.middleware';
+export {
+  authenticate,
+  optionalAuthenticate,
+  createAuthMiddleware,
+  requireRoles,
+  configureAuthMiddleware,
+  resetAuthMiddlewareConfig,
+  type AuthFrameworkDefaults,
+  type RequireRolesOptions,
+} from './core/middlewares/Auth.middleware';
 
 // 2. Errors & Types
 export { AppError } from './core/errors/AppError';
@@ -36,17 +46,31 @@ export { logger, initLogger };
 export type { LoggerConfig };
 
 // 5. JWT
-import { configureJwtCodec as initJwt, JwtCodecConfig} from './core/utils/JwtUtil'
+import {
+  configureJwtCodec as initJwt,
+  resetJwtCodec,
+  jwtUtil,
+  type JwtCodecConfig,
+} from './core/utils/JwtUtil';
+export { jwtUtil as JwtUtil, resetJwtCodec };
+export type { JwtCodecConfig };
 
 // 6. Framework Entrypoint
+import { configureAuthMiddleware as initAuth, type AuthFrameworkDefaults } from './core/middlewares/Auth.middleware';
+
 export type FrameworkConfig = {
   db: DbConfig;
   logger: LoggerConfig;
   jwt: JwtCodecConfig;
+  auth?: AuthFrameworkDefaults;
 };
 
 export function initFramework(config: FrameworkConfig): void {
-  initDb(config.db);
   initLogger(config.logger);
+  initDb(config.db);
   initJwt(config.jwt);
+
+  if (config.auth) {
+    initAuth(config.auth);
+  }
 }

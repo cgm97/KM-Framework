@@ -25,8 +25,8 @@ export const requestContext = {
   getRequestId: () => storage.getStore()?.requestId,
   getTraceId: () => storage.getStore()?.traceId,
   getTxConn: () => storage.getStore()?.txConn,
-  getAuth: () => storage.getStore()?.authMeta,
-  setAuth: (auth: AuthContextUpdate) => {
+  getAuthMeta: () => storage.getStore()?.authMeta,
+  setAuthMeta: (auth: AuthContextUpdate) => {
     const store = storage.getStore();
     if (!store) return;
     store.sub = auth.sub;
@@ -35,7 +35,7 @@ export const requestContext = {
       store.authMeta = auth.authMeta;
     }
   },
- getSub: (code = 'UNAUTHORIZED'): string => {
+  getSub: (code = 'UNAUTHORIZED'): string => {
     const userId = storage.getStore()?.sub;
     if (!userId) {
       throw new AppError('사용자 정보가 없습니다.', 401, code);

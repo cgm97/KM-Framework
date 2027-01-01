@@ -12,6 +12,8 @@ import { transactionHandler } from '@middlewares/Transaction.middleware';
 import indexRoutes from '@routes/index.routes';
 import { initDb } from '@db/Client'
 import { configureJwtCodec } from '@utils/JwtUtil'
+import { configureAuthMiddleware as initAuth, type AuthFrameworkDefaults } from './core/middlewares/Auth.middleware';
+
 const app = express();
 const port = config.port;
 
@@ -27,14 +29,20 @@ initDb({
 });
 
 configureJwtCodec({
-    secret: config.jwt_secret,
-    algorithm: "HS256",
-    issuer: "KM",
-    audience: "KM-api",
-    accessExpiresIn: "15m",   // 예: '15m', 900
-    refreshExpiresIn: '14d',  // 예: '14d', 1209600
-    clockToleranceSec: 10,
-    unauthorizedCode: 'UNAUTHORIZED'
+  secret: config.jwt_secret,
+  algorithm: "HS256",
+  issuer: "KM",
+  audience: "KM-api",
+  accessExpiresIn: "15m",   // 예: '15m', 900
+  refreshExpiresIn: '14d',  // 예: '14d', 1209600
+  clockToleranceSec: 10,
+  unauthorizedCode: 'UNAUTHORIZED'
+})
+
+initAuth({
+  scheme: "Bearer",
+  forbiddenCode: "FORBIDDEN",
+  unauthorizedCode: "UNAUTHORIZED"
 })
 
 // 1. 기본 파서 및 보안 미들웨어
